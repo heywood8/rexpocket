@@ -51,7 +51,7 @@ import me.leaver.rexpocket.update.UpdateState
 import kotlin.math.roundToInt
 
 /** Where the credit for the interface goes; the README carries the long version. */
-private const val SOURCE_URL = "https://github.com/leizhiyuan/rexpocket"
+private const val SOURCE_URL = "https://github.com/heywood8/rexpocket"
 
 private enum class SettingsPage {
     Root,
