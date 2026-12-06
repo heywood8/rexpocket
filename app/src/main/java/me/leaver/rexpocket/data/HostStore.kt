@@ -28,7 +28,7 @@ data class SavedHost(
 
 /** Settings for reaching tailnet hosts: built-in tsnet node (and its name) or the phone's Tailscale app. */
 data class TailscaleSettings(
-    val mode: TailscaleMode = TailscaleMode.BuiltIn,
+    val mode: TailscaleMode = TailscaleMode.External,
     val enabled: Boolean = false,
     val hostname: String = "",
 )
@@ -158,10 +158,9 @@ class HostStore(context: Context) {
         JSONObject(prefs.getString(panesKey(hostId), null) ?: "{}")
 
     fun tailscale(): TailscaleSettings {
-        val savedMode = prefs.getString(KEY_TAILSCALE_MODE, null)
-        val mode = TailscaleMode.entries.firstOrNull { it.name == savedMode } ?: TailscaleMode.BuiltIn
+        // Fork: no built-in node, the phone's Tailscale app is the only way into a tailnet.
         return TailscaleSettings(
-            mode = mode,
+            mode = TailscaleMode.External,
             enabled = prefs.getBoolean(KEY_TAILSCALE_ENABLED, false),
             hostname = prefs.getString(KEY_TAILSCALE_HOSTNAME, "").orEmpty(),
         )

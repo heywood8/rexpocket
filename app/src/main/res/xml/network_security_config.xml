@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Fork: no plain HTTP except where something else already encrypts it.
+  127.0.0.1 is the SSH transport (http://127.0.0.1:7297 inside an SSH exec channel),
+  *.ts.net is a Rex tailnet listener, carried by WireGuard. A Rex port opened on the LAN with
+  allow-anonymous is refused.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <domain includeSubdomains="true">ts.net</domain>
+    </domain-config>
+</network-security-config>

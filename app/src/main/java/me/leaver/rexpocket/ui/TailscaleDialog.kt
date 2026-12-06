@@ -51,7 +51,8 @@ internal fun TailscaleDialog(
     onLeave: () -> Unit,
 ) {
     val context = LocalContext.current
-    var mode by remember { mutableStateOf(initial.mode) }
+    // Fork: the built-in node is removed, only the phone's Tailscale app is offered.
+    val mode = TailscaleMode.External
     var hostname by remember { mutableStateOf(initial.hostname) }
     val state = tailnetState(status)
     val builtInJoined = initial.mode == TailscaleMode.BuiltIn && initial.enabled
@@ -64,22 +65,6 @@ internal fun TailscaleDialog(
                 Modifier.verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    TextButton(onClick = { mode = TailscaleMode.BuiltIn }) {
-                        Text(
-                            stringResource(R.string.tailscale_mode_built_in),
-                            color = if (mode == TailscaleMode.BuiltIn) Colors.accent else Colors.muted,
-                            fontWeight = if (mode == TailscaleMode.BuiltIn) FontWeight.SemiBold else FontWeight.Normal,
-                        )
-                    }
-                    TextButton(onClick = { mode = TailscaleMode.External }) {
-                        Text(
-                            stringResource(R.string.tailscale_mode_external),
-                            color = if (mode == TailscaleMode.External) Colors.accent else Colors.muted,
-                            fontWeight = if (mode == TailscaleMode.External) FontWeight.SemiBold else FontWeight.Normal,
-                        )
-                    }
-                }
                 if (mode == TailscaleMode.BuiltIn) {
                     Field(stringResource(R.string.tailscale_hostname), hostname) { hostname = it }
                     if (builtInJoined) {

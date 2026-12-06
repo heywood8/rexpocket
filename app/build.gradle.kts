@@ -24,7 +24,8 @@ android {
     buildToolsVersion = "36.1.0"
 
     defaultConfig {
-        applicationId = "me.leaver.rexpocket"
+        // Fork: its own id, so it installs beside upstream builds and never takes their updates.
+        applicationId = "io.github.heywood8.rexpocket"
         minSdk = 26
         targetSdk = 35
         versionCode = 42
@@ -151,6 +152,4 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
-    // The official tailscale.com tsnet library behind the tailnet/ Go module, see tools/build-tailnet.sh.
-    implementation(files("libs/tailnet.aar"))
 }

@@ -163,7 +163,7 @@ jobs:
           echo "CERT_SHA256=$actual" >> "$GITHUB_ENV"
 
       - name: Verify 16 KB ELF LOAD segment alignment
-        run: tools/check-16kb.sh app/build/outputs/apk/release/app-release.apk app/libs/tailnet.aar
+        run: tools/check-16kb.sh app/build/outputs/apk/release/app-release.apk
 
       - name: Name the asset and record its digest
         run: |
